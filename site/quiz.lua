@@ -51,7 +51,7 @@ local function where_para(block, label)
   local unit = label == 'Где в учебнике:' and 'вопрос ' or 'раздел '
   local out = pandoc.List { pandoc.Strong { pandoc.Str(label) }, pandoc.Space() }
   local refs = 0
-  for n, title in text:gmatch('(%d+)%s*«([^»]+)»') do
+  for n, title in text:gmatch('(%d+)%s*«(.-)»') do
     if refs > 0 then out:insert(pandoc.Str(',')); out:insert(pandoc.Space()) end
     local ref = pandoc.Str(unit .. n .. ' «' .. title .. '»')
     local id = secmap[n]
